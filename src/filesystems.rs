@@ -102,6 +102,8 @@ fn get_filesystems() -> Vec<(String, String, String, u32, MsFlags)> {
 		 0o755,  MsFlags::empty()),
 		("devpts".to_string(), "/dev/pts".to_string(), "devpts".to_string(),
 		 0o755,  MsFlags::MS_NOSUID | MsFlags::MS_NOEXEC),
+		("tmpfs".to_string(), "/dev/shm".to_string(), "tmpfs".to_string(),
+		 0o1777, MsFlags::MS_NOSUID | MsFlags::MS_NODEV),
 		("tmpfs".to_string(), "/tmp".to_string(), "tmpfs".to_string(),
 		 0o1777, MsFlags::MS_NOSUID | MsFlags::MS_NODEV | MsFlags::MS_NOEXEC),
 		("tmpfs".to_string(), "/run".to_string(), "tmpfs".to_string(),
