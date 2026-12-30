@@ -64,6 +64,7 @@ fn reload_udev() {
 
 	Command::new("udevadm")
 		.arg("trigger")
+		.arg("--action=add")
 		.spawn()
 		.and_then(|mut child| child.wait())
 		.map_err(|e| {
